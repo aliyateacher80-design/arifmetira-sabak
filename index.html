@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Арифметикалық өрнектер - Бекіту</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #eef2f7; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        h1 { color: #2c3e50; margin-bottom: 10px; text-align: center; }
+        p { color: #7f8c8d; margin-bottom: 30px; }
+        .game-container { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; max-width: 800px; }
+        .column { display: flex; flex-direction: column; gap: 15px; }
+        .item { padding: 15px 25px; background: white; border: 2px solid #3498db; border-radius: 12px; cursor: pointer; text-align: center; min-width: 180px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.3s ease; font-weight: bold; }
+        .item:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.15); }
+        .item.selected { background: #3498db; color: white; border-color: #2980b9; }
+        .item.correct { background: #2ecc71; color: white; cursor: default; border-color: #27ae60; transform: scale(0.95); opacity: 0.8; }
+        .item.wrong { background: #e74c3c; color: white; border-color: #c0392b; }
+    </style>
+</head>
+<body>
+    <h1>Арифметикалық өрнектер</h1>
+    <p>Математикалық жазылуын Python операторымен жұптастырыңыз</p>
+    <div class="game-container">
+        <div class="column" id="terms"></div>
+        <div class="column" id="defs"></div>
+    </div>
+    <script>
+        const data = [
+            { t: "Көбейту (a · b)", d: "a * b" },
+            { t: "Бөлу (a : b)", d: "a / b" },
+            { t: "Дәрежелеу (aⁿ)", d: "a ** n" },
+            { t: "Бүтін бөлігі (9 // 2)", d: "4" },
+            { t: "Қалдықты табу (9 % 2)", d: "1" },
+            { t: "Бөлу нәтижесі (9 / 2)", d: "4.5" }
+        ];
+        let selectedTerm = null;
+        function init() {
+            const termsDiv = document.getElementById('terms');
+            const defsDiv = document.getElementById('defs');
+            [...data].sort(() => Math.random() - 0.5).forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'item';
+                div.innerText = item.t;
+                div.onclick = () => {
+                    if (selectedTerm) selectedTerm.classList.remove('selected');
+                    selectedTerm = div;
+                    div.classList.add('selected');
+                };
+                termsDiv.appendChild(div);
+            });
+            [...data].sort(() => Math.random() - 0.5).forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'item';
+                div.innerText = item.d;
+                div.onclick = () => {
+                    if (selectedTerm) {
+                        const correctMatch = data.find(d => d.t === selectedTerm.innerText).d === item.d;
+                        if (correctMatch) {
+                            selectedTerm.classList.add('correct');
+                            div.classList.add('correct');
+                            selectedTerm.onclick = null;
+                            div.onclick = null;
+                            selectedTerm = null;
+                        } else {
+                            div.classList.add('wrong');
+                            setTimeout(() => div.classList.remove('wrong'), 500);
+                        }
+                    }
+                };
+                defsDiv.appendChild(div);
+            });
+        }
+        init();
+    </script>
+</body>
+</html>
